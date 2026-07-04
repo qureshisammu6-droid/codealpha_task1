@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+</head>
+<body>
+
+    <h1>{{ product.name }}</h1>
+
+    {% if product.image %}
+        <img src="{{ product.image.url }}" width="300">
+    {% endif %}
+
+    <h3>Price: ₹{{ product.price }}</h3>
+
+    <p>{{ product.description }}</p>
+
+    <br>
+<a href="/products/add-to-cart/{{ product.id }}/">
+    <button>Add to Cart</button>
+</a>
+    <a href="/products/">⬅ Back to Products</a>
+
+</body>
+</html>

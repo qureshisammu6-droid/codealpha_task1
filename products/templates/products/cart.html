@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+    <h1>Shopping Cart</h1>
+
+    {% for cart in carts %}
+        <div>
+            <h3>{{ cart.product.name }}</h3>
+
+            {% if cart.product.image %}
+                <img src="{{ cart.product.image.url }}" width="150">
+            {% endif %}
+
+            <p>Price: ₹{{ cart.product.price }}</p>
+            <p>Quantity: {{ cart.quantity }}</p>
+
+            <p><strong>Total: ₹{{ cart.product.price }}</strong></p>
+        </div>
+
+        <hr>
+    {% empty %}
+        <p>No items in cart.</p>
+    {% endfor %}
+
+    <br>
+
+    <a href="/products/">⬅ Continue Shopping</a>
+
+</body>
+</html>
